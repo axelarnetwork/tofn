@@ -1,12 +1,12 @@
 [package]
 name = "tofn"
-version = "1.1.0"
+version = "1.2.0"
 authors = [
     "Interoplabs Eng <eng@interoplabs.io>",
 ]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-rust-version = "1.78.0"
+rust-version = "1.87.0"
 description = "A cryptography library in Rust, used by the Axelar Network."
 keywords = ["cryptography", "axelar", "blockchain"]
 
@@ -42,6 +42,11 @@ ed25519-dalek = { version = "2.1", features = [
     "asm",
 ], default_features = false, optional = true }
 
+# ML-DSA deps
+aws-lc-rs = { version = "1.19", default-features = false, features = [
+    "aws-lc-sys",
+], optional = true }
+
 # logging
 tracing = { version = "0.1", default-features = false }
 
@@ -53,6 +58,7 @@ tracing-subscriber = { version = "0.3", features = [
 ], default-features = false }
 goldie = "0.5"
 hex = "0.4"
+serde_json = "1.0"
 
 # Don't abort in case there is a panic to clean up data
 [profile.dev]
@@ -62,6 +68,8 @@ panic = "unwind"
 panic = "unwind"
 
 [features]
-default = ["secp256k1", "ed25519"]
+default = ["secp256k1", "ed25519", "mldsa65"]
 secp256k1 = ["dep:ecdsa", "dep:k256", "dep:crypto-bigint"]
 ed25519 = ["dep:ed25519", "dep:ed25519-dalek"]
+# Builds AWS-LC from C, which needs a C compiler.
+mldsa65 = ["dep:aws-lc-rs"]

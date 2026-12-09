@@ -4,12 +4,14 @@ Tofn provides the following:
 
 * An implementation of ECDSA SECP256k1 signing scheme.
 * An implementation of ED25519 signing scheme.
+* An implementation of the ML-DSA-65 signing scheme ([FIPS 204](https://doi.org/10.6028/NIST.FIPS.204)).
 
 tofn is primarily used as part of [tofnd](https://github.com/axelarnetwork/tofnd) for the [Axelar network](https://www.axelar.network). For an older version of the library that included a threshold ECDSA implementation, see the section below on Threshold cryptography.
 
 ## Setup
 
 * Get the latest version of Rust stable.
+* Have a C compiler (such as `gcc` or `clang`): the `mldsa65` feature builds [AWS-LC](https://github.com/aws/aws-lc) through `aws-lc-rs`.
 * Clone this repo.
 * Run `cargo build` to build the library.
 * Run `cargo test` to run the tests.
