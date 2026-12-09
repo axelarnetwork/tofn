@@ -7,6 +7,7 @@
 
 use crypto_bigint::ArrayEncoding;
 use ecdsa::elliptic_curve::ops::Reduce;
+#[allow(deprecated)] // the elliptic-curve 0.13 API is still on generic-array 0.14
 use ecdsa::elliptic_curve::{
     consts::U33, generic_array::GenericArray, group::GroupEncoding, Field,
 };
@@ -63,13 +64,6 @@ pub struct Scalar(k256::Scalar);
 impl AsRef<k256::Scalar> for Scalar {
     fn as_ref(&self) -> &k256::Scalar {
         &self.0
-    }
-}
-
-#[cfg(feature = "malicious")]
-impl AsMut<k256::Scalar> for Scalar {
-    fn as_mut(&mut self) -> &mut k256::Scalar {
-        &mut self.0
     }
 }
 
@@ -220,13 +214,6 @@ impl AsRef<k256::ProjectivePoint> for ProjectivePoint {
     }
 }
 
-#[cfg(feature = "malicious")]
-impl AsMut<k256::ProjectivePoint> for ProjectivePoint {
-    fn as_mut(&mut self) -> &mut k256::ProjectivePoint {
-        &mut self.0
-    }
-}
-
 impl From<k256::ProjectivePoint> for ProjectivePoint {
     fn from(p: k256::ProjectivePoint) -> Self {
         ProjectivePoint(p)
@@ -269,6 +256,7 @@ impl<'de> Deserialize<'de> for ProjectivePoint {
 
 /// [GenericArray] does not impl `From` for arrays of length exceeding 32.
 /// Hence, this helper function.
+#[allow(deprecated)]
 fn to_array33(g: GenericArray<u8, U33>) -> [u8; 33] {
     [
         g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], g[8], g[9], g[10], g[11], g[12], g[13],
