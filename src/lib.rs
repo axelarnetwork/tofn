@@ -14,3 +14,6 @@ pub mod ed25519;
 
 #[cfg(feature = "mldsa65")]
 pub mod mldsa65;
+
+#[cfg(feature = "slhdsa_sha2_128_16_axl")]
+pub mod slhdsa_sha2_128_16_axl;

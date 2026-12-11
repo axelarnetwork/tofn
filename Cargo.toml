@@ -1,12 +1,12 @@
 [package]
 name = "tofn"
-version = "1.2.0"
+version = "1.3.0"
 authors = [
     "Interoplabs Eng <eng@interoplabs.io>",
 ]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-rust-version = "1.87.0"
+rust-version = "1.89.0"
 description = "A cryptography library in Rust, used by the Axelar Network."
 keywords = ["cryptography", "axelar", "blockchain"]
 
@@ -47,6 +47,13 @@ aws-lc-rs = { version = "1.19", default-features = false, features = [
     "aws-lc-sys",
 ], optional = true }
 
+# SLH-DSA deps: RustCrypto's slh-dsa, from our fork that adds SLH-DSA-SHA2-128-16-AXL and an XMSS tree cache
+slh-dsa = { git = "https://github.com/axelarnetwork/signatures", branch = "slh-dsa-sha2-128-16-axl", default-features = false, features = [
+    "alloc",
+    "rayon",
+    "zeroize",
+], optional = true }
+
 # logging
 tracing = { version = "0.1", default-features = false }
 
@@ -67,9 +74,14 @@ panic = "unwind"
 [profile.release]
 panic = "unwind"
 
+# SLH-DSA-SHA2-128-16-AXL key generation takes many minutes unoptimized, so optimize the tests.
+[profile.test]
+opt-level = 3
+
 [features]
-default = ["secp256k1", "ed25519", "mldsa65"]
+default = ["secp256k1", "ed25519", "mldsa65", "slhdsa_sha2_128_16_axl"]
 secp256k1 = ["dep:ecdsa", "dep:k256", "dep:crypto-bigint"]
 ed25519 = ["dep:ed25519", "dep:ed25519-dalek"]
 # Builds AWS-LC from C, which needs a C compiler.
 mldsa65 = ["dep:aws-lc-rs"]
+slhdsa_sha2_128_16_axl = ["dep:slh-dsa"]
