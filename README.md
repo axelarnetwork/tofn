@@ -5,6 +5,7 @@ Tofn provides the following:
 * An implementation of ECDSA SECP256k1 signing scheme.
 * An implementation of ED25519 signing scheme.
 * An implementation of the ML-DSA-65 signing scheme ([FIPS 204](https://doi.org/10.6028/NIST.FIPS.204)).
+* An implementation of the SLH-DSA-SHA2-128-16-AXL signing scheme ([FIPS 205](https://doi.org/10.6028/NIST.FIPS.205) SLH-DSA with a custom limited-signature parameter set in the style of the [NIST SP 800-230](https://doi.org/10.6028/NIST.SP.800-230.ipd) draft: n=16, h=22, d=1, a=14, k=9, w=4), limited to 2^16 signatures per key.
 
 tofn is primarily used as part of [tofnd](https://github.com/axelarnetwork/tofnd) for the [Axelar network](https://www.axelar.network). For an older version of the library that included a threshold ECDSA implementation, see the section below on Threshold cryptography.
 
