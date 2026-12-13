@@ -14,3 +14,6 @@ pub mod ed25519;
 
 #[cfg(feature = "mldsa65")]
 pub mod mldsa65;
+
+#[cfg(feature = "mldsa44")]
+pub mod mldsa44;

@@ -68,8 +68,10 @@ panic = "unwind"
 panic = "unwind"
 
 [features]
-default = ["secp256k1", "ed25519", "mldsa65"]
+default = ["secp256k1", "ed25519", "mldsa65", "mldsa44"]
 secp256k1 = ["dep:ecdsa", "dep:k256", "dep:crypto-bigint"]
 ed25519 = ["dep:ed25519", "dep:ed25519-dalek"]
 # Builds AWS-LC from C, which needs a C compiler.
 mldsa65 = ["dep:aws-lc-rs"]
+# Builds AWS-LC from C as well.
+mldsa44 = ["dep:aws-lc-rs"]
