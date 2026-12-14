@@ -18,8 +18,15 @@ pub const PUBLIC_KEY_LENGTH: usize = 1952;
 /// Byte length of a FIPS 204 encoded ML-DSA-65 signature.
 pub const SIGNATURE_LENGTH: usize = 3309;
 
-#[derive(Debug)]
 pub struct KeyPair(PqdsaKeyPair);
+
+impl std::fmt::Debug for KeyPair {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("KeyPair")
+            .field("encoded_verifying_key", &self.encoded_verifying_key())
+            .finish_non_exhaustive()
+    }
+}
 
 impl KeyPair {
     pub fn encoded_verifying_key(&self) -> [u8; PUBLIC_KEY_LENGTH] {
@@ -138,6 +145,19 @@ mod tests {
         .unwrap();
 
         assert!(!success);
+    }
+
+    #[test]
+    fn debug_redacts_signing_key() {
+        let key_pair = keygen(&dummy_secret_recovery_key(42), b"tofn nonce").unwrap();
+
+        assert_eq!(
+            format!("{key_pair:?}"),
+            format!(
+                "KeyPair {{ encoded_verifying_key: {:?}, .. }}",
+                key_pair.encoded_verifying_key()
+            )
+        );
     }
 
     /// The same session nonce must give unrelated keys for different schemes.
