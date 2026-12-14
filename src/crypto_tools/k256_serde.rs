@@ -79,13 +79,6 @@ impl AsRef<k256::Scalar> for Scalar {
     }
 }
 
-#[cfg(feature = "malicious")]
-impl AsMut<k256::Scalar> for Scalar {
-    fn as_mut(&mut self) -> &mut k256::Scalar {
-        &mut self.0
-    }
-}
-
 impl From<k256::Scalar> for Scalar {
     fn from(s: k256::Scalar) -> Self {
         Scalar(s)
@@ -230,13 +223,6 @@ impl ProjectivePoint {
 impl AsRef<k256::ProjectivePoint> for ProjectivePoint {
     fn as_ref(&self) -> &k256::ProjectivePoint {
         &self.0
-    }
-}
-
-#[cfg(feature = "malicious")]
-impl AsMut<k256::ProjectivePoint> for ProjectivePoint {
-    fn as_mut(&mut self) -> &mut k256::ProjectivePoint {
-        &mut self.0
     }
 }
 
